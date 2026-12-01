@@ -22,8 +22,10 @@ Filter completed new-construction housing records to 2016–2025 and aggregate c
 
 Units are counted by Building Completion Date. The file has one row per building, and a project can contain buildings that finished in different years. Project Completion Date would move earlier buildings' units to the year the last building finished.
 
+The ACS data is aggregated using NYC Planning's 2020 Census tract-to-CDTA crosswalk. Because CDTAs approximate rather than exactly match official Community District boundaries, this geographic difference will be considered when comparing ACS rent-burden rates with HPD Community Board housing-production data.
+
 ## Project Status
-Data collection and initial inspection completed. Geographic matching and analysis are upcoming.
+ACS data cleaning and Census tract-level rent-burden calculations have been completed. All 2,327 Census tract identifiers were successfully matched with the NYC Planning geographic crosswalk. Preliminary rent-burden rates have been calculated for the 59 residential Community District Tabulation Areas (CDTAs). Next steps include validating the district-level results, completing the high-need threshold comparison, and conducting HPD housing-production diagnostics before combining the datasets for the geographic alignment analysis.
 
 ## Limitations
 ACS 2024 five-year estimates represent 2020–2024 rather than annual rent burden for 2016–2025. Geographic boundaries require careful matching, and housing production does not necessarily indicate that units reached the most rent-burdened households.
