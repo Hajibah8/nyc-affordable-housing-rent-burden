@@ -33,3 +33,5 @@ ACS 2024 five-year estimates represent 2020–2024 rather than annual rent burde
 This is a geographic alignment analysis. It cannot show whether units were intended for rent-burdened households, whether those households could afford them, or whether construction changed burden.
 
 Production covers 2016 to 2025 while burden covers 2020 to 2024, so the data cannot show whether production responded to earlier need.
+
+Because the ACS uses survey estimates, rent-burden rates are subject to sampling uncertainty. Margins of error will be used to evaluate the precision of district-level estimates, particularly for districts with similar rent-burden rates near the high-need threshold. This will help assess how reliable the district classifications are.
