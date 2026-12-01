@@ -1,6 +1,5 @@
-# nyc-affordable-housing-rent-burden
-Analyzing the geographic alignment between newly constructed affordable housing and rent burden across NYC Community Districts, 2016–2025.
 # NYC Affordable Housing and Rent Burden
+Analyzing the geographic alignment between newly constructed affordable housing and rent burden across NYC Community Districts, 2016–2025.
 
 ## Research Question
 Were newly constructed affordable units completed between 2016 and 2025 concentrated in the Community Districts with the highest rent burden, as measured by the 2020 to 2024 ACS?
