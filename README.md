@@ -40,6 +40,85 @@ The top 30% included 18 districts, accounting for 43.72% of reported completed a
 
 The next stage involves further sensitivity analysis, reviewing ACS margins of error, examining housing production relative to renter household populations, and refining the interpretation of geographic alignment.
 
+## December 9 Research Findings
+
+### High-Need Threshold Comparison
+
+I compared the top 20%, 25%, and 30% of NYC's 59 residential Community District Tabulation Areas (CDTAs) based on estimated rent-burden rates.
+
+I selected the top 30% (18 districts) as my primary high-need threshold. This is the most conservative of my three tested thresholds because the concentration ratio decreases from 1.71 at the top 20% to 1.33 at the top 30%, but remains above 1.
+
+Under the top 30% threshold, the selected districts accounted for 43.72% of reported completed affordable housing units and 32.77% of estimated rent-burdened households.
+
+I also found that 41 of the 59 districts (69.5%) had estimated rent-burden rates above 50%, suggesting that rent burden is widespread across NYC.
+
+### District-Level Findings
+
+I created a ranked table of all 59 districts showing rent-burden rates, completed affordable housing units, and completed units per 1,000 renter households.
+
+Three districts added when expanding from the top 20% to the top 25% were particularly interesting:
+
+- BX11: 275 completed units; 9.15 units per 1,000 renter households.
+- BK12: 119 completed units; 3.14 units per 1,000 renter households.
+- QN04: 186 completed units; 4.66 units per 1,000 renter households.
+
+Together, these districts accounted for only 580 completed units despite having relatively high estimated rent-burden rates.
+
+This suggests that housing production was not distributed evenly across all high-rent-burden districts.
+
+### ACS Margins of Error
+
+I calculated approximate 90% margins of error using ACS Census tract estimates and aggregated them to the district level.
+
+I examined districts ranked 10th through 22nd, focusing on the boundaries of my three thresholds.
+
+The confidence intervals for districts immediately above and below each threshold overlapped substantially.
+
+For example, QN10 (rank 18) had an estimated rent-burden rate of 56.42%, compared with 56.22% for SI01 (rank 19).
+
+These findings suggest uncertainty in the exact rankings near my thresholds. I will account for this uncertainty when interpreting my results rather than assuming that districts close to the cutoff have meaningfully different rent-burden rates.
+
+### New Construction Missing-Date Investigation
+
+I repeated my missing-date analysis using New Construction records only, rather than the full HPD dataset.
+
+Of the 4,766 New Construction building-level records, 758 (15.90%) were missing Building Completion Dates.
+
+Among the 2,949 New Construction records with Project Start Dates between 2014 and 2022, 129 (4.37%) had missing completion dates.
+
+For this older group, Queens had the highest missing-date percentage at 7.13%, while Staten Island had the lowest at 0.51%.
+
+Missing dates were also more common among recently started New Construction projects. However, a missing completion date does not by itself confirm whether a building is unfinished or whether its documentation is incomplete.
+
+### Geographic Matching
+
+I used NYC Planning's Census tract-to-CDTA crosswalk to aggregate ACS estimates into 59 residential CDTAs.
+
+The HPD dataset identifies geographic areas using Community Board codes, such as `BK-05`, while the ACS analysis uses CDTA codes such as `BK05`.
+
+I standardized the HPD codes by removing the hyphens and joined the two datasets using their corresponding district identifiers.
+
+All 59 geographic codes matched successfully.
+
+Because CDTAs approximate official Community District boundaries, the results remain subject to geographic boundary differences.
+
+### Research Visualizations
+
+**Chart 1 — Rent Burden vs. Affordable Housing Production**
+
+![Rent burden versus completed units per 1,000 renter households](chart1_rent_burden_vs_units.png)
+
+**Chart 2 — High-Need Threshold Comparison**
+
+![Top 20%, 25%, and 30% threshold comparison](chart2_threshold_comparison.png)
+
+### Research Data Outputs
+
+- [Ranked 59-District Table](ranked_59_districts.csv)
+- [ACS District Margins of Error](acs_cdta_rent_burden_moe.csv)
+
+These results describe geographic patterns in reported affordable housing production. They do not establish that production was sufficient to meet housing need, that rent-burdened households received these units, or that new construction reduced rent burden.
+
 ## Limitations
 ACS 2024 five-year estimates represent 2020–2024 rather than annual rent burden for 2016–2025. Geographic boundaries require careful matching, and housing production does not necessarily indicate that units reached the most rent-burdened households.
 
