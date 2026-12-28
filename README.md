@@ -17,7 +17,7 @@ This project examines whether newly constructed affordable housing completed bet
 1. NYC Open Data — Affordable Housing Production by Building: https://data.cityofnewyork.us/d/hg8x-zxpr
 2. U.S. Census Bureau — 2024 ACS 5-Year Estimates, Table B25070: https://data.census.gov/table/ACSDT5Y2024.B25070
 
-## Planned Method
+## Method
 Filter completed new-construction housing records to 2016–2025 and aggregate counted units by Community District. Use an appropriate geographic crosswalk to aggregate ACS census tract household counts into Community Districts, then calculate rent-burden rates. Compare total completed units and units per 1,000 renter households against district rent burden.
 
 Units are counted by Building Completion Date. The file has one row per building, and a project can contain buildings that finished in different years. Project Completion Date would move earlier buildings' units to the year the last building finished.
@@ -38,7 +38,7 @@ I compared the top 20%, 25%, and 30% highest-rent-burden districts and selected 
 
 The top 30% included 18 districts, accounting for 43.72% of reported completed affordable housing units and 32.77% of estimated rent-burdened households.
 
-The next stage involves further sensitivity analysis, reviewing ACS margins of error, examining housing production relative to renter household populations, and refining the interpretation of geographic alignment.
+The sensitivity checks, approximate ACS district margins of error, and analysis of completed units per 1,000 renter households have been completed. December mentor follow-up checks further investigate older missing completion dates and compare selected district production rates with the district median.
 
 ## December 9 Research Findings
 
@@ -119,6 +119,46 @@ Because CDTAs approximate official Community District boundaries, the results re
 
 These results describe geographic patterns in reported affordable housing production. They do not establish that production was sufficient to meet housing need, that rent-burdened households received these units, or that new construction reduced rent burden.
 
+## December 2026 Mentor Follow-Up
+
+### Older New Construction records with missing completion dates
+
+Among **2,949** New Construction building records with Project Start Dates in **2014–2022**, **129 (4.37%)** lack a reported Building Completion Date. Matching Community Board codes to the primary top-30% (18-district) rent-burden classification produced:
+
+| Group | Older New Construction records | Missing completion dates | Missing rate |
+|---|---:|---:|---:|
+| Top 18 highest-rent-burden districts | 1,001 | 47 | 4.70% |
+| Remaining 41 districts | 1,948 | 82 | 4.21% |
+| **Total** | **2,949** | **129** | **4.37%** |
+
+All 129 missing-date records matched a residential district. QN12 had the highest district count (11). The missing-date rates are relatively similar between the two groups, although slightly higher in the top 18. **A missing date does not prove a building was completed**, so these records were not added to completed-unit totals; the 1.33 concentration ratio describes *reported completed units* only.
+
+**Reproduce and inspect:** [Python analysis](mentor_followup_analysis.py) · [Group-level rates](mentor_older_missing_by_group.csv) · [District breakdown](mentor_older_missing_by_district.csv) · [HPD notebook](02_hpd_missing_dates_analysis.ipynb).
+
+### Citywide district median comparison
+
+Across the 59 residential CDTAs, the **unweighted median district rate** is **20.82 reported completed units per 1,000 renter households**. This differs from the aggregate citywide rate obtained by dividing citywide total units by citywide renter households.
+
+| District | Rank by estimated rent burden | Completed units | Units per 1,000 renter households |
+|---|---:|---:|---:|
+| BX11 | 13 | 275 | 9.15 |
+| BK12 | 14 | 119 | 3.14 |
+| QN04 | 15 | 186 | 4.66 |
+
+All three are below the median district production rate, despite their relatively high estimated rent-burden rates. These results describe geographic patterns and do not measure whether local demand was met.
+
+**Reproduce and inspect:** [Python analysis](mentor_followup_analysis.py) · [59-district ranked data](ranked_59_districts.csv) · [ACS notebook](NYC_rent_burden_analysis.ipynb).
+
+### ACS rent-burden-rate margins of error
+
+The estimated rent-burdened renter-household count is a **subset** of the renter households with a computed rent-to-income ratio. Published tract-level count MOEs were aggregated approximately as the square root of the sum of squared MOEs; the combined numerator and denominator MOEs were then used with the Census Bureau's **proportion** procedure for district rates, not the general ratio procedure by default:
+
+`MOE(p) ≈ sqrt(MOE(A)^2 − p^2 × MOE(B)^2) / B`, where `A` is estimated rent-burdened renter households, `B` is renter households with computed rent-to-income ratio, and `p = A/B`.
+
+The calculation includes a general-ratio fallback for negative quantities under the square root; none of the 59 districts required it. These are **approximate 90% MOEs** because covariance is not fully accounted for. Overlap between neighboring districts' intervals suggests caution around cutoff rankings, but interval overlap alone is not a formal test of significance.
+
+**Reproduce and inspect:** [ACS notebook](NYC_rent_burden_analysis.ipynb) · [ACS MOE output](acs_cdta_rent_burden_moe.csv) · [Census ACS margins-of-error guidance](https://www.census.gov/programs-surveys/acs/technical-documentation/code-lists.html).
+
 ## Limitations
 ACS 2024 five-year estimates represent 2020–2024 rather than annual rent burden for 2016–2025. Geographic boundaries require careful matching, and housing production does not necessarily indicate that units reached the most rent-burdened households.
 
@@ -126,4 +166,4 @@ This is a geographic alignment analysis. It cannot show whether units were inten
 
 Production covers 2016 to 2025 while burden covers 2020 to 2024, so the data cannot show whether production responded to earlier need.
 
-Because the ACS uses survey estimates, rent-burden rates are subject to sampling uncertainty. Margins of error will be used to evaluate the precision of district-level estimates, particularly for districts with similar rent-burden rates near the high-need threshold. This will help assess how reliable the district classifications are.
+Because the ACS uses survey estimates, rent-burden rates are subject to sampling uncertainty. Approximate margins of error were calculated to examine the precision of district-level estimates; classifications close to the high-need cutoff remain uncertain.
